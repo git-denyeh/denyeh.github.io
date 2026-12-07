@@ -181,3 +181,97 @@ body.cook .band,body.cook .lede,body.cook .badges{display:none}
  .steps>li{padding:.8rem .6rem .8rem 2.6rem}
  .steps>li::before{left:.6rem}
 }
+
+/* recipe dish photos (replace icon art) */
+.art.has-photo{background:var(--bg3);display:block}
+.art.has-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.art.has-photo::after{content:none}
+.card a:hover .art.has-photo img,.card a:focus-visible .art.has-photo img{transform:scale(1.03);transition:transform .8s ease}
+.recipe-photo{margin:1.5rem 0 0;max-width:760px}
+.recipe-photo .art{border-radius:12px}
+.photo-credit{font-family:'Barlow',sans-serif;font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:.58rem;color:var(--muted);margin:.5rem 0 0;line-height:1.45}
+.photo-credit a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--border)}
+.photo-credit a:hover,.photo-credit a:focus-visible{color:var(--accent3);border-color:var(--accent2)}
+.chef-tip{margin-top:1.5rem;padding:1rem 1.15rem 1.1rem;border:1px solid var(--border);border-radius:10px;background:rgba(38,36,32,.45)}
+.chef-tip-title{font-family:'Barlow',sans-serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:.62rem;color:var(--accent);margin:0 0 .5rem}
+.chef-tip p{color:var(--body);font-size:1.06rem;line-height:1.6;margin:0}
+.chef-tip p+p{margin-top:.45rem}
+body.cook .recipe-photo{display:none}
+@media print{
+ .recipe-photo{max-width:100%;margin:8mm 0}
+ .photo-credit,.chef-tip-title{color:#000}
+ .chef-tip{border-color:#999;background:none;break-inside:avoid}
+ .chef-tip p{color:#000}
+}
+
+/* ---- cookbook index (table of contents, filters, fridge search) ---- */
+.chapter-jump{position:static;display:block;height:auto;max-width:820px;margin:0 auto 1.25rem;padding:0;background:none;backdrop-filter:none;border:0;text-align:center}
+.chapter-jump h2{font-family:'Barlow',sans-serif;font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:.66rem;color:var(--accent2);margin-bottom:.7rem}
+.chapter-jump ol{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.6rem}
+.chapter-jump a{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--body);text-decoration:none;border-bottom:1px solid var(--border);padding:.45rem 0;display:inline-block}
+.chapter-jump a:hover,.chapter-jump a:focus-visible{color:var(--accent3);border-color:var(--accent2)}
+.chapter-jump .n{font-family:'Barlow',sans-serif;font-size:.62rem;letter-spacing:.1em;color:var(--muted);margin-left:.35rem}
+.fridge{display:flex;flex-direction:column;gap:.55rem}
+.fridge-label{font-family:'Playfair Display',serif;font-size:1.4rem;line-height:1.2;color:var(--text)}
+.fridge-hint{color:var(--muted);font-size:.98rem;font-style:italic}
+.fridge .search input{padding-left:2.9rem}
+.group-note{color:var(--muted);font-size:.92rem;font-style:italic;margin:-.2rem 0 0}
+.chip .n{opacity:.7;margin-left:.35rem;font-variant-numeric:tabular-nums}
+.chip:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.chip:disabled:hover{color:var(--muted);border-color:var(--border);box-shadow:none}
+.toc{margin-top:1rem}
+.chapter{margin-top:2.75rem;scroll-margin-top:76px}
+.chapter-head{text-align:center;margin-bottom:1.25rem}
+.chapter-no{font-family:'Barlow',sans-serif;font-weight:500;letter-spacing:.16em;text-transform:uppercase;font-size:.64rem;color:var(--accent2)}
+.chapter-head h2{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(1.9rem,5.5vw,2.7rem);line-height:1.1;margin:.3rem 0 .45rem;color:var(--text)}
+.chapter-note{color:var(--muted);font-style:italic;font-size:1.05rem}
+.chapter-head::after{content:'';display:block;width:56px;height:1px;margin:1.1rem auto 0;background:var(--accent);box-shadow:0 0 12px rgba(185,138,94,.6)}
+.toc-list{list-style:none}
+@media(min-width:900px){.toc-list{columns:2;column-gap:3rem}}
+.toc-entry{break-inside:avoid}
+.toc-entry a{display:grid;grid-template-columns:104px 1fr;gap:1rem;align-items:center;padding:.8rem .35rem;border-bottom:1px solid rgba(58,54,48,.7);text-decoration:none;color:inherit;border-radius:8px;transition:background .2s}
+.toc-entry a:hover,.toc-entry a:focus-visible{background:rgba(38,36,32,.55)}
+.toc-thumb{width:104px;height:69px;object-fit:cover;border-radius:8px;border:1px solid var(--border);background:var(--bg3);display:block}
+.toc-entry a:hover .toc-thumb,.toc-entry a:focus-visible .toc-thumb{border-color:var(--accent2);box-shadow:0 0 22px rgba(185,138,94,.2)}
+.toc-text{min-width:0}
+.toc-head{display:flex;align-items:baseline;gap:.5rem}
+.toc-name{font-family:'Playfair Display',serif;font-size:1.2rem;line-height:1.25;color:var(--text)}
+.toc-entry a:hover .toc-name,.toc-entry a:focus-visible .toc-name{color:var(--accent3)}
+.toc-dots{flex:1 1 1rem;min-width:.75rem;border-bottom:1px dotted var(--muted);opacity:.55;transform:translateY(-.3em)}
+.toc-no{font-family:'Barlow',sans-serif;font-weight:500;font-size:.68rem;letter-spacing:.1em;color:var(--accent2);font-variant-numeric:tabular-nums}
+.toc-line{display:block;margin-top:.3rem;font-family:'Barlow',sans-serif;font-weight:500;letter-spacing:.09em;text-transform:uppercase;font-size:.6rem;line-height:1.5;color:var(--muted)}
+.toc-match{display:block;margin-top:.3rem;color:var(--accent3);font-size:.98rem;font-style:italic;line-height:1.4}
+.toc-match .miss{color:var(--muted)}
+.results .chapter-head{margin-bottom:.75rem}
+@media(max-width:619px){
+ .toc-entry a{grid-template-columns:88px 1fr;gap:.85rem;padding:.7rem .15rem}
+ .toc-thumb{width:88px;height:58px}
+ .toc-name{font-size:1.1rem}
+ .chapter{margin-top:2.25rem}
+}
+/* ---- nutrition panel ---- */
+.nutrition{max-width:760px}
+.nut-sub{font-family:'Barlow',sans-serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:.66rem;color:var(--accent3);margin:-.4rem 0 1rem}
+.nut-grid{display:grid;grid-template-columns:1fr;gap:1.5rem}
+@media(min-width:700px){.nut-grid{grid-template-columns:minmax(260px,330px) 1fr;gap:2.25rem;align-items:start}}
+.nut-table{width:100%;border-collapse:collapse;color:var(--body);font-size:1.05rem}
+.nut-table th,.nut-table td{padding:.42rem 0;border-bottom:1px solid rgba(58,54,48,.7);text-align:right;font-weight:300}
+.nut-table th[scope=row]{text-align:left;color:var(--text)}
+.nut-table thead th{font-family:'Barlow',sans-serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:.58rem;color:var(--muted);padding-bottom:.35rem}
+.nut-table .sub th[scope=row]{padding-left:1.1rem;color:var(--body)}
+.nut-table .dv{color:var(--muted);width:3.6rem;font-variant-numeric:tabular-nums}
+.nut-table .cal th,.nut-table .cal td{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:400;color:var(--text);padding:.55rem 0}
+.nut-micro h3{font-family:'Barlow',sans-serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:.62rem;color:var(--accent3);margin:0 0 .15rem}
+.nut-micro .nut-hint{color:var(--muted);font-size:.92rem;font-style:italic;margin-bottom:.7rem}
+.nut-micro ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem}
+.nut-micro li{display:inline-flex;gap:.5rem;align-items:baseline;border:1px solid var(--border);border-radius:999px;padding:.3rem .8rem;font-size:1rem;color:var(--body)}
+.nut-micro li b{font-family:'Barlow',sans-serif;font-weight:500;font-size:.72rem;letter-spacing:.06em;color:var(--accent3)}
+.nut-does{margin-top:1.25rem;padding:1rem 1.15rem 1.1rem;border:1px solid var(--border);border-radius:10px;background:rgba(38,36,32,.45)}
+.nut-does-title{font-family:'Barlow',sans-serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:.62rem;color:var(--accent);margin:0 0 .45rem}
+.nut-does p:not(.nut-does-title){color:var(--body);font-size:1.06rem;line-height:1.6;margin:0}
+.nut-note{color:var(--muted);font-size:.92rem;font-style:italic;line-height:1.55;margin-top:1rem}
+@media print{
+ .nut-table,.nut-table th,.nut-table td,.nut-table .dv,.nut-table .cal th,.nut-table .cal td,.nut-sub,.nut-micro h3,.nut-micro li,.nut-micro li b,.nut-does p,.nut-note,.nut-micro .nut-hint{color:#000!important;border-color:#999!important}
+ .nut-does,.nut-micro li{background:none!important}
+ .chapter-jump,.finder{display:none!important}
+}

@@ -9,7 +9,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#141414">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141414'/%3E%3Ccircle cx='16' cy='17' r='7' fill='%23b98a5e'/%3E%3Ccircle cx='16' cy='17' r='12' fill='none' stroke='%23d4b896' stroke-opacity='.35'/%3E%3C/svg%3E" type="image/svg+xml">
-  <link rel="stylesheet" href="recipes.css?v=1">
+  <link rel="stylesheet" href="recipes.css?v=3">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -24,231 +24,81 @@
     <div class="topic-intro"><p>What actually gets cooked here. No life story, no ads, no pop-ups. Find it, cook it, eat it.</p></div>
   </header>
   <main id="main" class="feed">
-    <section class="finder" aria-label="Search and filter" data-js-only hidden>
-      <form id="searchForm" class="search" role="search">
-        <label for="q" class="sr-only">Search recipes by name, ingredient or cuisine</label>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Try garlic, Thai, pancetta…">
+    <nav class="chapter-jump" id="chapterJump" aria-label="Chapters"><h2>Contents</h2><ol><li><a href="#starters-and-dips">Starters and Dips<span class="n">8</span></a></li><li><a href="#mains">Mains<span class="n">15</span></a></li><li><a href="#soups-and-stews">Soups and Stews<span class="n">3</span></a></li><li><a href="#sauces">Sauces<span class="n">4</span></a></li><li><a href="#breads-and-sides">Breads and Sides<span class="n">5</span></a></li><li><a href="#drinks">Drinks<span class="n">1</span></a></li></ol></nav>
+    <section class="finder" id="finder" aria-label="Find a recipe" data-js-only hidden>
+      <form id="fridgeForm" class="fridge" role="search">
+        <label for="fridge" class="fridge-label">What's in my fridge?</label>
+        <p class="fridge-hint" id="fridgeHint">Type what you have, separated by commas. Best matches first.</p>
+        <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="fridge" type="search" autocomplete="off" spellcheck="false" aria-describedby="fridgeHint" placeholder="chicken, peppers, garlic"></div>
       </form>
       <div class="filters">
-        <div class="filter-row" role="group" aria-label="Cuisine"><span class="label">Cuisine</span><button type="button" class="chip" data-row="cuisine" data-value="Italian" aria-pressed="false">Italian</button><button type="button" class="chip" data-row="cuisine" data-value="Middle Eastern" aria-pressed="false">Middle Eastern</button><button type="button" class="chip" data-row="cuisine" data-value="Lebanese" aria-pressed="false">Lebanese</button><button type="button" class="chip" data-row="cuisine" data-value="Mediterranean" aria-pressed="false">Mediterranean</button><button type="button" class="chip" data-row="cuisine" data-value="Thai" aria-pressed="false">Thai</button><button type="button" class="chip" data-row="cuisine" data-value="American" aria-pressed="false">American</button><button type="button" class="chip" data-row="cuisine" data-value="Chinese" aria-pressed="false">Chinese</button><button type="button" class="chip" data-row="cuisine" data-value="French" aria-pressed="false">French</button></div>
-        <div class="filter-row" role="group" aria-label="Course"><span class="label">Course</span><button type="button" class="chip" data-row="course" data-value="Main" aria-pressed="false">Main</button><button type="button" class="chip" data-row="course" data-value="Side" aria-pressed="false">Side</button><button type="button" class="chip" data-row="course" data-value="Sauce" aria-pressed="false">Sauce</button><button type="button" class="chip" data-row="course" data-value="Appetizer" aria-pressed="false">Appetizer</button><button type="button" class="chip" data-row="course" data-value="Drink" aria-pressed="false">Drink</button><button type="button" class="chip" data-row="course" data-value="Technique" aria-pressed="false">Technique</button></div>
-        <div class="filter-row" role="group" aria-label="Protein"><span class="label">Protein</span><button type="button" class="chip" data-row="protein" data-value="Chicken" aria-pressed="false">Chicken</button><button type="button" class="chip" data-row="protein" data-value="Beef" aria-pressed="false">Beef</button><button type="button" class="chip" data-row="protein" data-value="Pork" aria-pressed="false">Pork</button></div>
-        <div class="filter-row" role="group" aria-label="Diet"><span class="label">Diet</span><button type="button" class="chip" data-row="diet" data-value="Vegetarian" aria-pressed="false">Vegetarian</button><button type="button" class="chip" data-row="diet" data-value="Vegan" aria-pressed="false">Vegan</button><button type="button" class="chip" data-row="diet" data-value="Gluten-free" aria-pressed="false">Gluten-free</button><button type="button" class="chip" data-row="diet" data-value="Dairy-free" aria-pressed="false">Dairy-free</button></div>
-        <div class="filter-row" role="group" aria-label="Time"><span class="label">Time</span><button type="button" class="chip" data-row="time" data-value="quick" aria-pressed="false">Under 30 min</button></div>
+        <div class="filter-row" role="group" aria-label="Main ingredient"><span class="label">Main ingredient</span><button type="button" class="chip" data-row="main" data-value="chicken" aria-pressed="false">Chicken<span class="n">12</span></button><button type="button" class="chip" data-row="main" data-value="beef" aria-pressed="false">Beef<span class="n">4</span></button><button type="button" class="chip" data-row="main" data-value="pork" aria-pressed="false">Pork<span class="n">6</span></button><button type="button" class="chip" data-row="main" data-value="seafood" aria-pressed="false" disabled title="No seafood recipes here yet">Seafood<span class="n">0</span></button><button type="button" class="chip" data-row="main" data-value="pasta" aria-pressed="false">Pasta<span class="n">5</span></button><button type="button" class="chip" data-row="main" data-value="vegetarian" aria-pressed="false">Vegetarian<span class="n">13</span></button></div>
+        <div class="filter-row" role="group" aria-label="Cuisine"><span class="label">Cuisine</span><button type="button" class="chip" data-row="cuisine" data-value="Italian" aria-pressed="false">Italian<span class="n">12</span></button><button type="button" class="chip" data-row="cuisine" data-value="American" aria-pressed="false">American<span class="n">8</span></button><button type="button" class="chip" data-row="cuisine" data-value="Middle Eastern" aria-pressed="false">Middle Eastern<span class="n">6</span></button><button type="button" class="chip" data-row="cuisine" data-value="Lebanese" aria-pressed="false">Lebanese<span class="n">5</span></button><button type="button" class="chip" data-row="cuisine" data-value="Mediterranean" aria-pressed="false">Mediterranean<span class="n">4</span></button><button type="button" class="chip" data-row="cuisine" data-value="Thai" aria-pressed="false">Thai<span class="n">4</span></button><button type="button" class="chip" data-row="cuisine" data-value="Chinese" aria-pressed="false">Chinese<span class="n">2</span></button><button type="button" class="chip" data-row="cuisine" data-value="French" aria-pressed="false">French<span class="n">1</span></button><button type="button" class="chip" data-row="cuisine" data-value="Mexican" aria-pressed="false">Mexican<span class="n">1</span></button></div>
+        <div class="filter-row" role="group" aria-label="Nutrition, per serving"><span class="label">Nutrition</span><button type="button" class="chip" data-row="nutrition" data-value="high-protein" aria-pressed="false" title="20 g or more of protein per serving">High protein<span class="n">15</span></button><button type="button" class="chip" data-row="nutrition" data-value="under-500" aria-pressed="false" title="Under 500 calories per serving">Under 500 calories<span class="n">27</span></button><button type="button" class="chip" data-row="nutrition" data-value="high-fiber" aria-pressed="false" title="5 g or more of fiber per serving">High fiber<span class="n">4</span></button></div>
+        <p class="group-note">Per serving, estimated: high protein is 20 g or more, high fiber is 5 g or more.</p>
       </div>
       <div class="status-row">
-        <p id="count" class="count" aria-live="polite">23 recipes</p>
+        <p id="count" class="count" aria-live="polite">36 recipes</p>
         <button type="button" id="reset" class="linkbtn" hidden>Clear search and filters</button>
       </div>
     </section>
-    <section aria-labelledby="allTitle">
-      <h2 id="allTitle" class="sr-only">All recipes</h2>
-      <p id="noMatch" class="empty" hidden>Nothing matches that. Try one ingredient, or clear the filters.</p>
-      <div id="grid" class="grid" data-js-only hidden>
-      <article class="card" data-slug="amatriciana">
-        <a href="amatriciana.html">
-          <div class="art" style="--h:16"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="18" y="22" width="28" height="32" rx="5"/><path d="M20 22v-6h24v6"/><path d="M18 34h28"/><path d="M26 44h12"/></svg><span class="art-label">Italian</span></div>
-          <h3>Amatriciana</h3>
-          <p class="card-meta">Italian · Sauce · 45 min</p>
-          <p class="card-desc">Guanciale, tomato, pecorino, a little chili. No onion, no garlic, and Rome would like you to keep it that way.</p>
-        </a>
-      </article>
-      <article class="card" data-slug="bacon-ranch-pasta-salad">
-        <a href="bacon-ranch-pasta-salad.html">
-          <div class="art" style="--h:20"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M10 30h44v6a18 18 0 0 1-18 18h-8a18 18 0 0 1-18-18z"/><path d="M6 30h52"/><path d="M24 22c0-4 4-4 4-8M32 22c0-4 4-4 4-8M40 22c0-4 4-4 4-8"/></svg><span class="art-label">American</span></div>
-          <h3>Bacon Ranch Chicken Pasta Salad</h3>
-          <p class="card-meta">American · Main · 30 min</p>
-          <p class="card-desc">A pasta salad that doesn&#x27;t pretend to be health food. Bacon, chicken, a pile of vegetables and ranch.</p>
-        </a>
-      </article>
-      <article class="card" data-slug="lebanese-rice">
-        <a href="lebanese-rice.html">
-          <div class="art" style="--h:24"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M8 32h48a24 18 0 0 1-48 0z"/><path d="M20 50h24"/><path d="M22 26c2-6 8-8 12-4 3-5 10-3 10 4"/></svg><span class="art-label">Lebanese</span></div>
-          <h3>Brown Basmati Lebanese-Style Rice</h3>
-          <p class="card-meta">Lebanese, Middle Eastern · Side · 1 hr 5 min</p>
-          <p class="card-desc">**Plain Lebanese-style rice made with brown basmati for extra fiber and nutty depth.** Cooked in light chicken stock and samneh (clarified butter) so it stays pure white in appearance while carrying real savory flavor—no vermicelli, no visible add-ins.</p>
-        </a>
-      </article>
-      <article class="card" data-slug="cacio-e-pepe">
-        <a href="cacio-e-pepe.html">
-          <div class="art" style="--h:16"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="18" y="22" width="28" height="32" rx="5"/><path d="M20 22v-6h24v6"/><path d="M18 34h28"/><path d="M26 44h12"/></svg><span class="art-label">Italian</span></div>
-          <h3>Cacio e Pepe</h3>
-          <p class="card-meta">Italian · Sauce · 25 min</p>
-          <p class="card-desc">Cheese, pepper, pasta water. Three ingredients and exactly one way to ruin it: too much heat.</p>
-        </a>
-      </article>
-      <article class="card" data-slug="chicken-shawarma">
-        <a href="chicken-shawarma.html">
-          <div class="art" style="--h:27"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M10 30h44v6a18 18 0 0 1-18 18h-8a18 18 0 0 1-18-18z"/><path d="M6 30h52"/><path d="M24 22c0-4 4-4 4-8M32 22c0-4 4-4 4-8M40 22c0-4 4-4 4-8"/></svg><span class="art-label">Middle Eastern</span></div>
-          <h3>Chicken Shawarma</h3>
-          <p class="card-meta">Middle Eastern, Lebanese · Main · 40 min</p>
-          <p class="card-desc">Spiced and cooked hot so the edges get a little char while the inside stays moist. The marinade is non-negotiable — yogurt + acid + spices is what turns ordinary chicken into proper shawarma.</p>
-        </a>
-      </article>
-      <article class="card" data-slug="salata">
-        <a href="salata.html">
-          <div class="art" style="--h:27"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M8 32h48a24 18 0 0 1-48 0z"/><path d="M20 50h24"/><path d="M22 26c2-6 8-8 12-4 3-5 10-3 10 4"/></svg><span class="art-label">Middle Eastern</span></div>
-          <h3>Cucumber-Tomato Salad</h3>
-          <p class="card-meta">Middle Eastern, Mediterranean · Side · 15 min</p>
-          <p class="card-desc">The high-acid, zero-cooking cucumber-tomato salad that every good falafel shop does right: pure crunch and brightness.</p>
-        </a>
-      </article>
-      <article class="card" data-slug="hummus">
-        <a href="hummus.html">
-          <div class="art" style="--h:27"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M6 58 58 6"/><circle cx="22" cy="42" r="6"/><circle cx="32" cy="32" r="6"/><circle cx="42" cy="22" r="6"/></svg><span class="art-label">Middle Eastern</span></div>
-          <h3>Extra-Garlicky Hummus</h3>
-          <p class="card-meta">Middle Eastern, Lebanese · Appetizer · 20 min</p>
-          <p class="card-desc">Raw cloves for sharp bite, a touch of roasted for depth, and enough lemon and tahini to keep the emulsion silky rather than harsh.</p>
-        </a>
-      </article>
-      <article class="card" data-slug="hoisin-wings">
-        <a href="hoisin-wings.html">
-          <div class="art" style="--h:6"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M6 58 58 6"/><circle cx="22" cy="42" r="6"/><circle cx="32" cy="32" r="6"/><circle cx="42" cy="22" r="6"/></svg><span class="art-label">Chinese</span></div>
-          <h3>Hoisin Baked Chicken Wings</h3>
-          <p class="card-meta">Chinese · Appetizer</p>
-          <p class="card-desc">Wings tossed in hoisin and honey and baked until sticky. The oven does the work. You take the credit.</p>
-        </a>
-      </article>
-      <article class="card" data-slug="hoisin-pork-tenderloin">
-        <a href="hoisin-pork-tenderloin.html">
-          <div class="art" style="--h:6"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M10 30h44v6a18 18 0 0 1-18 18h-8a18 18 0 0 1-18-18z"/><path d="M6 30h52"/><path d="M24 22c0-4 4-4 4-8M32 22c0-4 4-4 4-8M40 22c0-4 4-4 4-8"/></svg><span class="art-label">Chinese</span></div>
-          <h3>Hoisin-Glazed Pork Tenderloin</h3>
-          <p class="card-meta">Chinese · Main · 40 min</p>
-          <p class="card-desc">High-heat sear builds a savory crust on the tenderloin while the hoisin glaze turns glossy and clinging; quick-steamed broccoli stays bright and crisp-tender, balancing the sauce’s sweetness with clean bitterness.</p>
-        </a>
-      </article>
-      <article class="card" data-slug="beans">
-        <a href="beans.html">
-          <div class="art" style="--h:28"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M14 46c-6-10 2-26 16-28s22 8 18 18-14 6-18 12-10 8-16-2z"/><path d="M28 30c4-2 8 0 9 4"/></svg><span class="art-label">Other</span></div>
-          <h3>How to Cook &amp; Puree Beans</h3>
-          <p class="card-meta">Other · Technique</p>
-          <p class="card-desc">How to cook dried beans soft enough to disappear into sauces, soups and chili. Protein and fiber, no bean texture.</p>
-        </a>
-      </article>
-      <article class="card" data-slug="larb-gai">
-        <a href="larb-gai.html">
-          <div class="art" style="--h:34"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M10 30h44v6a18 18 0 0 1-18 18h-8a18 18 0 0 1-18-18z"/><path d="M6 30h52"/><path d="M24 22c0-4 4-4 4-8M32 22c0-4 4-4 4-8M40 22c0-4 4-4 4-8"/></svg><span class="art-label">Thai</span></div>
-          <h3>Larb Gai</h3>
-          <p class="card-meta">Thai · Main · 25 min</p>
-          <p class="card-desc">Warm minced chicken hit with lime, fish sauce, chili and a fistful of herbs. Fast, loud and light.</p>
-        </a>
-      </article>
-      <article class="card" data-slug="orzo-chicken">
-        <a href="orzo-chicken.html">
-          <div class="art" style="--h:40"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M10 30h44v6a18 18 0 0 1-18 18h-8a18 18 0 0 1-18-18z"/><path d="M6 30h52"/><path d="M24 22c0-4 4-4 4-8M32 22c0-4 4-4 4-8M40 22c0-4 4-4 4-8"/></svg><span class="art-label">Mediterranean</span></div>
-          <h3>One-Pot Mediterranean Chicken with Orzo &amp; Spinach</h3>
-          <p class="card-meta">Mediterranean · Main · 30 min</p>
-          <p class="card-desc">Chicken, orzo and spinach in one pan, with za&#x27;atar and lemon doing the heavy lifting. One pan to wash.</p>
-        </a>
-      </article>
-      <article class="card" data-slug="pad-see-ew">
-        <a href="pad-see-ew.html">
-          <div class="art" style="--h:34"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M10 30h44v6a18 18 0 0 1-18 18h-8a18 18 0 0 1-18-18z"/><path d="M6 30h52"/><path d="M24 22c0-4 4-4 4-8M32 22c0-4 4-4 4-8M40 22c0-4 4-4 4-8"/></svg><span class="art-label">Thai</span></div>
-          <h3>Pad See Ew</h3>
-          <p class="card-meta">Thai · Main · 30 min</p>
-          <p class="card-desc">Wide rice noodles, egg and greens in a very hot pan. The sauce gets made right there. No bottle required.</p>
-        </a>
-      </article>
-      <article class="card" data-slug="parmesan-cream-pasta">
-        <a href="parmesan-cream-pasta.html">
-          <div class="art" style="--h:16"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M10 30h44v6a18 18 0 0 1-18 18h-8a18 18 0 0 1-18-18z"/><path d="M6 30h52"/><path d="M24 22c0-4 4-4 4-8M32 22c0-4 4-4 4-8M40 22c0-4 4-4 4-8"/></svg><span class="art-label">Italian</span></div>
-          <h3>Parmesan Cream Pasta</h3>
-          <p class="card-meta">Italian · Main</p>
-          <p class="card-desc">Cream, parmesan, lemon, linguine. Not subtle, not trying to be.</p>
-        </a>
-      </article>
-      <article class="card" data-slug="pomodoro-sauce">
-        <a href="pomodoro-sauce.html">
-          <div class="art" style="--h:16"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="18" y="22" width="28" height="32" rx="5"/><path d="M20 22v-6h24v6"/><path d="M18 34h28"/><path d="M26 44h12"/></svg><span class="art-label">Italian</span></div>
-          <h3>Pomodoro Sauce</h3>
-          <p class="card-meta">Italian · Sauce · 40 min</p>
-          <p class="card-desc">The plain red sauce everything else gets measured against. Five ingredients, half an hour, no sugar.</p>
-        </a>
-      </article>
-      <article class="card" data-slug="green-smoothie">
-        <a href="green-smoothie.html">
-          <div class="art" style="--h:20"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M18 10h28l-4 46H22z"/><path d="M19 22h26"/><path d="M40 10l6-6"/></svg><span class="art-label">American</span></div>
-          <h3>Pure Green Smoothie</h3>
-          <p class="card-meta">American · Drink · 5 min</p>
-          <p class="card-desc">A copy of the twelve-dollar green smoothie for about three. Mostly fruit, so it tastes like fruit.</p>
-        </a>
-      </article>
-      <article class="card" data-slug="ragu-bolognese">
-        <a href="ragu-bolognese.html">
-          <div class="art" style="--h:16"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="18" y="22" width="28" height="32" rx="5"/><path d="M20 22v-6h24v6"/><path d="M18 34h28"/><path d="M26 44h12"/></svg><span class="art-label">Italian</span></div>
-          <h3>Ragù alla Bolognese</h3>
-          <p class="card-meta">Italian · Sauce · 3 hr 20 min</p>
-          <p class="card-desc">The slow one. Three hours on low, milk to calm the tomato, and it&#x27;s better tomorrow.</p>
-        </a>
-      </article>
-      <article class="card" data-slug="roasted-vegetable-soup">
-        <a href="roasted-vegetable-soup.html">
-          <div class="art" style="--h:32"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M10 30h44v6a18 18 0 0 1-18 18h-8a18 18 0 0 1-18-18z"/><path d="M6 30h52"/><path d="M24 22c0-4 4-4 4-8M32 22c0-4 4-4 4-8M40 22c0-4 4-4 4-8"/></svg><span class="art-label">French</span></div>
-          <h3>Roasted Vegetable Soup</h3>
-          <p class="card-meta">French, Mediterranean · Main · 25 min</p>
-          <p class="card-desc">Roast a sheet pan of vegetables, blend them, call it soup. That&#x27;s honestly all there is to it.</p>
-        </a>
-      </article>
-      <article class="card" data-slug="shish-tawook">
-        <a href="shish-tawook.html">
-          <div class="art" style="--h:27"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M10 30h44v6a18 18 0 0 1-18 18h-8a18 18 0 0 1-18-18z"/><path d="M6 30h52"/><path d="M24 22c0-4 4-4 4-8M32 22c0-4 4-4 4-8M40 22c0-4 4-4 4-8"/></svg><span class="art-label">Middle Eastern</span></div>
-          <h3>Shish Tawook</h3>
-          <p class="card-meta">Middle Eastern, Lebanese · Main · 32 min</p>
-          <p class="card-desc">Chunks of chicken in a bright yogurt, garlic and lemon marinade, grilled hard for char and still juicy inside. The sandwich version gets garlic sauce and pickles.</p>
-        </a>
-      </article>
-      <article class="card" data-slug="som-tam">
-        <a href="som-tam.html">
-          <div class="art" style="--h:34"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M8 32h48a24 18 0 0 1-48 0z"/><path d="M20 50h24"/><path d="M22 26c2-6 8-8 12-4 3-5 10-3 10 4"/></svg><span class="art-label">Thai</span></div>
-          <h3>Som Tam</h3>
-          <p class="card-meta">Thai · Side · 20 min</p>
-          <p class="card-desc">Green papaya pounded with garlic, chili and lime. Sour, hot and crunchy, with sesame standing in for peanuts.</p>
-        </a>
-      </article>
-      <article class="card" data-slug="tom-kha-gai">
-        <a href="tom-kha-gai.html">
-          <div class="art" style="--h:34"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M10 30h44v6a18 18 0 0 1-18 18h-8a18 18 0 0 1-18-18z"/><path d="M6 30h52"/><path d="M24 22c0-4 4-4 4-8M32 22c0-4 4-4 4-8M40 22c0-4 4-4 4-8"/></svg><span class="art-label">Thai</span></div>
-          <h3>Tom Kha Gai</h3>
-          <p class="card-meta">Thai · Main · 35 min</p>
-          <p class="card-desc">Chicken in coconut broth with lemongrass, galangal and lime leaves. Sour, salty, fragrant, done in about half an hour.</p>
-        </a>
-      </article>
-      <article class="card" data-slug="toum">
-        <a href="toum.html">
-          <div class="art" style="--h:27"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="18" y="22" width="28" height="32" rx="5"/><path d="M20 22v-6h24v6"/><path d="M18 34h28"/><path d="M26 44h12"/></svg><span class="art-label">Middle Eastern</span></div>
-          <h3>Toum</h3>
-          <p class="card-meta">Middle Eastern, Lebanese · Sauce · 15 min</p>
-          <p class="card-desc">The pure garlic intensity held in a stable, fluffy emulsion of oil and acid. Nothing else comes close for pita and shawarma.</p>
-        </a>
-      </article>
-      <article class="card" data-slug="bolognese-sauce">
-        <a href="bolognese-sauce.html">
-          <div class="art" style="--h:16"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M10 30h44v6a18 18 0 0 1-18 18h-8a18 18 0 0 1-18-18z"/><path d="M6 30h52"/><path d="M24 22c0-4 4-4 4-8M32 22c0-4 4-4 4-8M40 22c0-4 4-4 4-8"/></svg><span class="art-label">Italian</span></div>
-          <h3>Traditional Bolognese Sauce</h3>
-          <p class="card-meta">Italian · Main · 3 hr </p>
-          <p class="card-desc">The classic, a little less fussy. Still two hours, but the stove does most of the work.</p>
-        </a>
-      </article>
-      </div>
-      <div id="byCuisine" class="by-cuisine">
-        <div><h3>Italian</h3><ul><li><a href="amatriciana.html">Amatriciana</a></li><li><a href="cacio-e-pepe.html">Cacio e Pepe</a></li><li><a href="parmesan-cream-pasta.html">Parmesan Cream Pasta</a></li><li><a href="pomodoro-sauce.html">Pomodoro Sauce</a></li><li><a href="ragu-bolognese.html">Ragù alla Bolognese</a></li><li><a href="bolognese-sauce.html">Traditional Bolognese Sauce</a></li></ul></div>
-        <div><h3>Middle Eastern</h3><ul><li><a href="chicken-shawarma.html">Chicken Shawarma</a></li><li><a href="salata.html">Cucumber-Tomato Salad</a></li><li><a href="hummus.html">Extra-Garlicky Hummus</a></li><li><a href="shish-tawook.html">Shish Tawook</a></li><li><a href="toum.html">Toum</a></li></ul></div>
-        <div><h3>Lebanese</h3><ul><li><a href="lebanese-rice.html">Brown Basmati Lebanese-Style Rice</a></li></ul></div>
-        <div><h3>Mediterranean</h3><ul><li><a href="orzo-chicken.html">One-Pot Mediterranean Chicken with Orzo &amp; Spinach</a></li></ul></div>
-        <div><h3>Thai</h3><ul><li><a href="larb-gai.html">Larb Gai</a></li><li><a href="pad-see-ew.html">Pad See Ew</a></li><li><a href="som-tam.html">Som Tam</a></li><li><a href="tom-kha-gai.html">Tom Kha Gai</a></li></ul></div>
-        <div><h3>Chinese</h3><ul><li><a href="hoisin-wings.html">Hoisin Baked Chicken Wings</a></li><li><a href="hoisin-pork-tenderloin.html">Hoisin-Glazed Pork Tenderloin</a></li></ul></div>
-        <div><h3>American</h3><ul><li><a href="bacon-ranch-pasta-salad.html">Bacon Ranch Chicken Pasta Salad</a></li><li><a href="green-smoothie.html">Pure Green Smoothie</a></li></ul></div>
-        <div><h3>French</h3><ul><li><a href="roasted-vegetable-soup.html">Roasted Vegetable Soup</a></li></ul></div>
-        <div><h3>Technique</h3><ul><li><a href="beans.html">How to Cook &amp; Puree Beans</a></li></ul></div>
-      </div>
-    </section>
+    <p id="noMatch" class="empty" hidden>Nothing matches that. Try one ingredient, or clear the filters.</p>
+    <section class="chapter results" id="fridgeResults" aria-labelledby="frT" hidden><header class="chapter-head"><h2 id="frT">Best matches</h2><p class="chapter-note" id="fridgeNote"></p></header><ol class="toc-list" id="fridgeList"></ol></section>
+    <div class="toc" id="toc">
+<section class="chapter" id="starters-and-dips" aria-labelledby="h-starters-and-dips"><header class="chapter-head"><p class="chapter-no">Chapter I</p><h2 id="h-starters-and-dips">Starters and Dips</h2><p class="chapter-note">Small plates, scoops, and things to pass around.</p></header><ol class="toc-list" start="1">
+<li class="toc-entry" data-slug="balsamic-bruschetta"><a href="balsamic-bruschetta.html"><img class="toc-thumb" src="images/thumbs/balsamic-bruschetta.jpg" alt="" width="240" height="160" loading="eager"><span class="toc-text"><span class="toc-head"><span class="toc-name">Balsamic Bruschetta</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">01</span></span><span class="toc-line">Italian · Prep 15 min · Cook 5 min</span></span></a></li>
+<li class="toc-entry" data-slug="pico-de-gallo"><a href="pico-de-gallo.html"><img class="toc-thumb" src="images/thumbs/pico-de-gallo.jpg" alt="" width="240" height="160" loading="eager"><span class="toc-text"><span class="toc-head"><span class="toc-name">Pico de Gallo</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">02</span></span><span class="toc-line">Mexican · Prep 15 min · No cook</span></span></a></li>
+<li class="toc-entry" data-slug="insalata-caprese"><a href="insalata-caprese.html"><img class="toc-thumb" src="images/thumbs/insalata-caprese.jpg" alt="" width="240" height="160" loading="eager"><span class="toc-text"><span class="toc-head"><span class="toc-name">Insalata Caprese</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">03</span></span><span class="toc-line">Italian · Prep 15 min · No cook</span></span></a></li>
+<li class="toc-entry" data-slug="hummus"><a href="hummus.html"><img class="toc-thumb" src="images/thumbs/hummus.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Extra-Garlicky Hummus</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">04</span></span><span class="toc-line">Middle Eastern · Prep 20 min · No cook</span></span></a></li>
+<li class="toc-entry" data-slug="hoisin-wings"><a href="hoisin-wings.html"><img class="toc-thumb" src="images/thumbs/hoisin-wings.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Hoisin Baked Chicken Wings</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">05</span></span><span class="toc-line">Chinese · Cook 40–45 min</span></span></a></li>
+<li class="toc-entry" data-slug="buffalo-chicken-dip"><a href="buffalo-chicken-dip.html"><img class="toc-thumb" src="images/thumbs/buffalo-chicken-dip.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Buffalo Chicken Dip</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">06</span></span><span class="toc-line">American · Prep 15 min · Cook 40 min</span></span></a></li>
+<li class="toc-entry" data-slug="hot-spinach-artichoke-dip"><a href="hot-spinach-artichoke-dip.html"><img class="toc-thumb" src="images/thumbs/hot-spinach-artichoke-dip.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Hot Spinach Artichoke Dip</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">07</span></span><span class="toc-line">American · Prep 15 min · Cook 25 min</span></span></a></li>
+<li class="toc-entry" data-slug="sausage-balls"><a href="sausage-balls.html"><img class="toc-thumb" src="images/thumbs/sausage-balls.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Sausage Balls</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">08</span></span><span class="toc-line">American · Prep 10 min · Cook 20 min</span></span></a></li>
+</ol></section>
+<section class="chapter" id="mains" aria-labelledby="h-mains"><header class="chapter-head"><p class="chapter-no">Chapter II</p><h2 id="h-mains">Mains</h2><p class="chapter-note">Dinner. Pasta, chicken, beef, pork, and a few that refuse to fit a box.</p></header><ol class="toc-list" start="9">
+<li class="toc-entry" data-slug="chicken-shawarma"><a href="chicken-shawarma.html"><img class="toc-thumb" src="images/thumbs/chicken-shawarma.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Chicken Shawarma</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">09</span></span><span class="toc-line">Middle Eastern · Prep 20 min · Cook 20 min</span></span></a></li>
+<li class="toc-entry" data-slug="shish-tawook"><a href="shish-tawook.html"><img class="toc-thumb" src="images/thumbs/shish-tawook.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Shish Tawook</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">10</span></span><span class="toc-line">Middle Eastern · Prep 20 min · Cook 12 min</span></span></a></li>
+<li class="toc-entry" data-slug="hoisin-pork-tenderloin"><a href="hoisin-pork-tenderloin.html"><img class="toc-thumb" src="images/thumbs/hoisin-pork-tenderloin.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Hoisin-Glazed Pork Tenderloin</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">11</span></span><span class="toc-line">Chinese · Prep 15 min · Cook 25 min</span></span></a></li>
+<li class="toc-entry" data-slug="larb-gai"><a href="larb-gai.html"><img class="toc-thumb" src="images/thumbs/larb-gai.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Larb Gai</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">12</span></span><span class="toc-line">Thai · Prep 15 min · Cook 10 min</span></span></a></li>
+<li class="toc-entry" data-slug="pad-see-ew"><a href="pad-see-ew.html"><img class="toc-thumb" src="images/thumbs/pad-see-ew.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Pad See Ew</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">13</span></span><span class="toc-line">Thai · Prep 20 min · Cook 10 min</span></span></a></li>
+<li class="toc-entry" data-slug="orzo-chicken"><a href="orzo-chicken.html"><img class="toc-thumb" src="images/thumbs/orzo-chicken.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">One-Pot Mediterranean Chicken with Orzo &amp; Spinach</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">14</span></span><span class="toc-line">Mediterranean · 30 min total</span></span></a></li>
+<li class="toc-entry" data-slug="bacon-ranch-pasta-salad"><a href="bacon-ranch-pasta-salad.html"><img class="toc-thumb" src="images/thumbs/bacon-ranch-pasta-salad.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Bacon Ranch Chicken Pasta Salad</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">15</span></span><span class="toc-line">American · 30 min total</span></span></a></li>
+<li class="toc-entry" data-slug="cacio-e-pepe"><a href="cacio-e-pepe.html"><img class="toc-thumb" src="images/thumbs/cacio-e-pepe.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Cacio e Pepe</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">16</span></span><span class="toc-line">Italian · Prep 10 min · Cook 15 min</span></span></a></li>
+<li class="toc-entry" data-slug="amatriciana"><a href="amatriciana.html"><img class="toc-thumb" src="images/thumbs/amatriciana.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Amatriciana</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">17</span></span><span class="toc-line">Italian · Prep 15 min · Cook 30 min</span></span></a></li>
+<li class="toc-entry" data-slug="parmesan-cream-pasta"><a href="parmesan-cream-pasta.html"><img class="toc-thumb" src="images/thumbs/parmesan-cream-pasta.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Parmesan Cream Pasta</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">18</span></span><span class="toc-line">Italian · Cook 15 min</span></span></a></li>
+<li class="toc-entry" data-slug="chicken-marsala"><a href="chicken-marsala.html"><img class="toc-thumb" src="images/thumbs/chicken-marsala.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Chicken Marsala</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">19</span></span><span class="toc-line">Italian · Prep 15 min · Cook 30 min</span></span></a></li>
+<li class="toc-entry" data-slug="chicken-cacciatore"><a href="chicken-cacciatore.html"><img class="toc-thumb" src="images/thumbs/chicken-cacciatore.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Chicken Cacciatore</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">20</span></span><span class="toc-line">Italian · Prep 30 min · Cook 90 min</span></span></a></li>
+<li class="toc-entry" data-slug="italian-sausage-peppers-and-onions"><a href="italian-sausage-peppers-and-onions.html"><img class="toc-thumb" src="images/thumbs/italian-sausage-peppers-and-onions.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Italian Sausage, Peppers, and Onions</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">21</span></span><span class="toc-line">Italian · Prep 15 min · Cook 30 min</span></span></a></li>
+<li class="toc-entry" data-slug="easy-meatloaf"><a href="easy-meatloaf.html"><img class="toc-thumb" src="images/thumbs/easy-meatloaf.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Easy Meatloaf</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">22</span></span><span class="toc-line">American · Prep 15 min · Cook 60 min</span></span></a></li>
+<li class="toc-entry" data-slug="chicken-pot-pie"><a href="chicken-pot-pie.html"><img class="toc-thumb" src="images/thumbs/chicken-pot-pie.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Chicken Pot Pie</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">23</span></span><span class="toc-line">American · Prep 20 min · Cook 50 min</span></span></a></li>
+</ol></section>
+<section class="chapter" id="soups-and-stews" aria-labelledby="h-soups-and-stews"><header class="chapter-head"><p class="chapter-no">Chapter III</p><h2 id="h-soups-and-stews">Soups and Stews</h2><p class="chapter-note">One pot, long on flavor.</p></header><ol class="toc-list" start="24">
+<li class="toc-entry" data-slug="tom-kha-gai"><a href="tom-kha-gai.html"><img class="toc-thumb" src="images/thumbs/tom-kha-gai.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Tom Kha Gai</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">24</span></span><span class="toc-line">Thai · Prep 15 min · Cook 20 min</span></span></a></li>
+<li class="toc-entry" data-slug="roasted-vegetable-soup"><a href="roasted-vegetable-soup.html"><img class="toc-thumb" src="images/thumbs/roasted-vegetable-soup.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Roasted Vegetable Soup</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">25</span></span><span class="toc-line">French · 25 min total</span></span></a></li>
+<li class="toc-entry" data-slug="classic-beef-stew"><a href="classic-beef-stew.html"><img class="toc-thumb" src="images/thumbs/classic-beef-stew.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Classic Beef Stew</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">26</span></span><span class="toc-line">American · Prep 30 min · Cook 3 hr 30 min</span></span></a></li>
+</ol></section>
+<section class="chapter" id="sauces" aria-labelledby="h-sauces"><header class="chapter-head"><p class="chapter-no">Chapter IV</p><h2 id="h-sauces">Sauces</h2><p class="chapter-note">Make a batch. Use it all week.</p></header><ol class="toc-list" start="27">
+<li class="toc-entry" data-slug="pomodoro-sauce"><a href="pomodoro-sauce.html"><img class="toc-thumb" src="images/thumbs/pomodoro-sauce.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Pomodoro Sauce</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">27</span></span><span class="toc-line">Italian · Prep 10 min · Cook 30 min</span></span></a></li>
+<li class="toc-entry" data-slug="bolognese-sauce"><a href="bolognese-sauce.html"><img class="toc-thumb" src="images/thumbs/bolognese-sauce.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Traditional Bolognese Sauce</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">28</span></span><span class="toc-line">Italian · Prep 20 min · Cook 2 hr 40 min</span></span></a></li>
+<li class="toc-entry" data-slug="ragu-bolognese"><a href="ragu-bolognese.html"><img class="toc-thumb" src="images/thumbs/ragu-bolognese.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Ragù alla Bolognese</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">29</span></span><span class="toc-line">Italian · Prep 20 min · Cook 3 hr</span></span></a></li>
+<li class="toc-entry" data-slug="toum"><a href="toum.html"><img class="toc-thumb" src="images/thumbs/toum.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Toum</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">30</span></span><span class="toc-line">Middle Eastern · Prep 15 min · No cook</span></span></a></li>
+</ol></section>
+<section class="chapter" id="breads-and-sides" aria-labelledby="h-breads-and-sides"><header class="chapter-head"><p class="chapter-no">Chapter V</p><h2 id="h-breads-and-sides">Breads and Sides</h2><p class="chapter-note">What goes next to the main thing.</p></header><ol class="toc-list" start="31">
+<li class="toc-entry" data-slug="big-and-bubbly-focaccia"><a href="big-and-bubbly-focaccia.html"><img class="toc-thumb" src="images/thumbs/big-and-bubbly-focaccia.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Big and Bubbly Focaccia</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">31</span></span><span class="toc-line">Italian · Prep 25 min · Cook 18 min</span></span></a></li>
+<li class="toc-entry" data-slug="lebanese-rice"><a href="lebanese-rice.html"><img class="toc-thumb" src="images/thumbs/lebanese-rice.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Brown Basmati Lebanese-Style Rice</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">32</span></span><span class="toc-line">Lebanese · Prep 10 min · Cook 55 min</span></span></a></li>
+<li class="toc-entry" data-slug="salata"><a href="salata.html"><img class="toc-thumb" src="images/thumbs/salata.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Cucumber-Tomato Salad</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">33</span></span><span class="toc-line">Middle Eastern · Prep 15 min · No cook</span></span></a></li>
+<li class="toc-entry" data-slug="som-tam"><a href="som-tam.html"><img class="toc-thumb" src="images/thumbs/som-tam.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Som Tam</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">34</span></span><span class="toc-line">Thai · Prep 20 min · No cook</span></span></a></li>
+<li class="toc-entry" data-slug="beans"><a href="beans.html"><img class="toc-thumb" src="images/thumbs/beans.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">How to Cook &amp; Puree Beans</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">35</span></span><span class="toc-line">Soak overnight · Cook 1–1½ hr</span></span></a></li>
+</ol></section>
+<section class="chapter" id="drinks" aria-labelledby="h-drinks"><header class="chapter-head"><p class="chapter-no">Chapter VI</p><h2 id="h-drinks">Drinks</h2><p class="chapter-note">Something in a glass.</p></header><ol class="toc-list" start="36">
+<li class="toc-entry" data-slug="green-smoothie"><a href="green-smoothie.html"><img class="toc-thumb" src="images/thumbs/green-smoothie.jpg" alt="" width="240" height="160" loading="lazy"><span class="toc-text"><span class="toc-head"><span class="toc-name">Pure Green Smoothie</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no" aria-hidden="true">36</span></span><span class="toc-line">American · Prep 5 min · No cook</span></span></a></li>
+</ol></section>
+    </div>
   </main>
-  <script id="recipesData" type="application/json">[{"slug": "amatriciana", "title": "Amatriciana", "subtitle": null, "course": "Sauce", "cuisine": ["Italian"], "protein": "Pork", "diet": ["No seafood"], "total_min": 45, "search_text": "amatriciana  amatriciana  italian sauce pork sauce work simmer / soup no seafood special occasion high-flavor bucatini guanciale san marzano tomatoes dry white wine pecorino romano dried chili red pepper flakes salt black pepper extra-virgin olive oil guanciale, san marzano tomato, pecorino, chili, white wine"}, {"slug": "bacon-ranch-pasta-salad", "title": "Bacon Ranch Chicken Pasta Salad", "subtitle": null, "course": "Main", "cuisine": ["American"], "protein": "Chicken", "diet": [], "total_min": 30, "search_text": "bacon ranch chicken pasta salad  bacon ranch chicken pasta salad  american main chicken    rigatoni short pasta zucchini yellow squash red bell pepper broccoli shredded carrots olive oil kosher salt pepper bacon chicken ranch dressing green onions "}, {"slug": "lebanese-rice", "title": "Brown Basmati Lebanese-Style Rice", "subtitle": null, "course": "Side", "cuisine": ["Lebanese", "Middle Eastern"], "protein": "Vegetarian", "diet": ["Vegetarian", "Gluten-free", "No seafood"], "total_min": 65, "search_text": "brown basmati lebanese-style rice  brown basmati lebanese-style rice  lebanese middle eastern side vegetarian simmer / soup vegetarian gluten-free no seafood high-flavor make-ahead brown basmati rice chicken stock samneh ghee salt brown basmati, vermicelli optional, olive oil or butter, salt"}, {"slug": "cacio-e-pepe", "title": "Cacio e Pepe", "subtitle": null, "course": "Sauce", "cuisine": ["Italian"], "protein": "Vegetarian", "diet": ["Vegetarian"], "total_min": 25, "search_text": "cacio e pepe  cacio e pepe  italian sauce vegetarian emulsion sauce work vegetarian emulsion weeknight high-flavor spaghetti pecorino romano black peppercorns salt pasta water tonnarelli or spaghetti, pecorino, black pepper, pasta water"}, {"slug": "chicken-shawarma", "title": "Chicken Shawarma", "subtitle": "Levantine street-style chicken", "course": "Main", "cuisine": ["Middle Eastern", "Lebanese"], "protein": "Chicken", "diet": ["Gluten-free", "No seafood"], "total_min": 40, "search_text": "chicken shawarma levantine street-style chicken chicken shawarma levantine street-style chicken middle eastern lebanese main chicken marinate grill roast gluten-free no seafood high-flavor street food make-ahead grilled weeknight chicken thighs yogurt garlic cloves lemon juice olive oil cumin coriander sweet paprika turmeric cinnamon cardamom cayenne chili flakes kosher salt black pepper pita flatbread red onion pickled turnips pickles parsley toum shredded lettuce chicken thighs, cumin, coriander, paprika, garlic, lemon, yogurt optional"}, {"slug": "salata", "title": "Cucumber-Tomato Salad", "subtitle": "Israeli-style salata", "course": "Side", "cuisine": ["Middle Eastern", "Mediterranean"], "protein": "Vegan", "diet": ["Vegan", "Gluten-free", "Dairy-free", "No seafood"], "total_min": 15, "search_text": "cucumber-tomato salad israeli-style salata israeli-style cucumber-tomato salad (salata) sharp, clean middle eastern classic middle eastern mediterranean side vegan raw / salad vegan gluten-free dairy-free no seafood high-flavor weeknight make-ahead persian cucumbers english cucumbers tomatoes red onion green onions parsley mint lemon juice extra-virgin olive oil kosher salt black pepper sumac cucumber, tomato, lemon, olive oil, parsley, mint"}, {"slug": "hummus", "title": "Extra-Garlicky Hummus", "subtitle": "Garlic first, apologies never", "course": "Appetizer", "cuisine": ["Middle Eastern", "Lebanese", "Mediterranean"], "protein": "Vegan", "diet": ["Vegan", "Gluten-free", "Dairy-free", "No seafood"], "total_min": 20, "search_text": "extra-garlicky hummus garlic first, apologies never extra-garlicky hummus levantine classic pushed hard toward pure garlic intensity middle eastern lebanese mediterranean appetizer vegan emulsion vegan gluten-free dairy-free no seafood high-flavor make-ahead chickpeas tahini lemon juice kosher salt cumin water garlic cloves garlic extra-virgin olive oil smoked paprika aleppo pepper parsley cilantro chickpeas, tahini, garlic, lemon, ice water"}, {"slug": "hoisin-wings", "title": "Hoisin Baked Chicken Wings", "subtitle": null, "course": "Appetizer", "cuisine": ["Chinese"], "protein": "Chicken", "diet": [], "total_min": null, "search_text": "hoisin baked chicken wings  hoisin baked chicken wings  chinese appetizer chicken    hoisin sauce soy sauce honey sesame oil chicken wings chives white sesame seeds "}, {"slug": "hoisin-pork-tenderloin", "title": "Hoisin-Glazed Pork Tenderloin", "subtitle": "With broccoli over basmati rice", "course": "Main", "cuisine": ["Chinese"], "protein": "Pork", "diet": [], "total_min": 40, "search_text": "hoisin-glazed pork tenderloin with broccoli over basmati rice hoisin-glazed pork tenderloin with broccoli over basmati rice hoisin-glazed pork tenderloin with broccoli over basmati rice chinese main pork stir-fry  weeknight high-flavor pork tenderloin kosher salt black pepper hoisin sauce soy sauce rice vinegar lime juice toasted sesame oil garlic cloves ginger red pepper flakes chili crisp cornstarch broccoli basmati rice neutral oil light stock pork tenderloin, broccoli, hoisin sauce, basmati rice"}, {"slug": "beans", "title": "How to Cook & Puree Beans", "subtitle": "Technique", "course": "Technique", "cuisine": ["Other"], "protein": null, "diet": [], "total_min": null, "search_text": "how to cook & puree beans technique 🫘 how to cook & puree beans (clean method)  other       "}, {"slug": "larb-gai", "title": "Larb Gai", "subtitle": "Minced chicken salad", "course": "Main", "cuisine": ["Thai"], "protein": "Chicken", "diet": ["Gluten-free", "Dairy-free", "Peanut-free", "No seafood"], "total_min": 25, "search_text": "larb gai minced chicken salad larb gai (clean minced chicken salad)  thai main chicken raw / salad stir-fry gluten-free dairy-free peanut-free no seafood weeknight high-flavor chicken fish sauce lime juice chili flakes thai chilies shallot red onion mint cilantro toasted rice powder cucumber lettuce ground chicken, lime, fish sauce, chili, mint, shallot"}, {"slug": "orzo-chicken", "title": "One-Pot Mediterranean Chicken with Orzo & Spinach", "subtitle": null, "course": "Main", "cuisine": ["Mediterranean"], "protein": "Chicken", "diet": [], "total_min": 30, "search_text": "one-pot mediterranean chicken with orzo & spinach  one pot mediterranean chicken with orzo & spinach  mediterranean main chicken    olive oil chicken breast za'atar kosher salt yellow onion spinach garlic chicken broth orzo lemon juice oregano crumbled feta "}, {"slug": "pad-see-ew", "title": "Pad See Ew", "subtitle": "Rice noodles with egg and greens", "course": "Main", "cuisine": ["Thai"], "protein": "Chicken", "diet": ["Dairy-free", "Peanut-free", "No seafood"], "total_min": 30, "search_text": "pad see ew rice noodles with egg and greens pad see ew (clean rice noodles with egg & greens)  thai main chicken stir-fry dairy-free peanut-free no seafood weeknight wide rice noodles chicken breast chicken thighs eggs chinese broccoli bok choy garlic neutral oil fish sauce light soy sauce oyster sauce dark soy sauce white pepper lime wedges chili flakes rice noodles, egg, chinese broccoli or greens, garlic, soy"}, {"slug": "parmesan-cream-pasta", "title": "Parmesan Cream Pasta", "subtitle": null, "course": "Main", "cuisine": ["Italian"], "protein": "Vegetarian", "diet": [], "total_min": null, "search_text": "parmesan cream pasta  parmesan cream pasta  italian main vegetarian    heavy cream bay leaves linguine lemon juice salt pepper parmesan cheese chives "}, {"slug": "pomodoro-sauce", "title": "Pomodoro Sauce", "subtitle": "Sugo di pomodoro", "course": "Sauce", "cuisine": ["Italian"], "protein": "Vegan", "diet": ["Vegan", "Dairy-free", "No seafood"], "total_min": 40, "search_text": "pomodoro sauce sugo di pomodoro pomodoro sauce (sugo di pomodoro)  italian sauce vegan sauce work simmer / soup vegan dairy-free no seafood weeknight high-flavor san marzano tomatoes extra-virgin olive oil garlic cloves shallot red onion red pepper flakes sea salt basil tomatoes, garlic or onion, olive oil, basil"}, {"slug": "green-smoothie", "title": "Pure Green Smoothie", "subtitle": "A copycat", "course": "Drink", "cuisine": ["American"], "protein": null, "diet": [], "total_min": 5, "search_text": "pure green smoothie a copycat pure green smoothie (copycat)  american drink    weeknight coconut water baby spinach lacinato kale mango chunks pineapple chunks banana "}, {"slug": "ragu-bolognese", "title": "Ragù alla Bolognese", "subtitle": "The slow, traditional one", "course": "Sauce", "cuisine": ["Italian"], "protein": "Beef", "diet": ["No seafood"], "total_min": 200, "search_text": "ragu alla bolognese the slow, traditional one ragu alla bolognese  italian sauce beef braise sauce work no seafood make-ahead special occasion high-flavor ground beef pancetta onion passata tomato paste milk red wine white wine meat broth vegetable broth extra-virgin olive oil salt black pepper carrot celery beef, pancetta, soffritto, tomato, milk, wine"}, {"slug": "roasted-vegetable-soup", "title": "Roasted Vegetable Soup", "subtitle": null, "course": "Main", "cuisine": ["French", "Mediterranean"], "protein": null, "diet": [], "total_min": 25, "search_text": "roasted vegetable soup  roasted vegetable soup  french mediterranean main     red pepper sweet potato red onion carrots garlic tomatoes cherry tomatoes olive oil herbes de provence salt pepper chicken stock coconut milk cream croutons "}, {"slug": "shish-tawook", "title": "Shish Tawook", "subtitle": "Lebanese grilled chicken skewers", "course": "Main", "cuisine": ["Middle Eastern", "Lebanese"], "protein": "Chicken", "diet": ["Gluten-free", "No seafood"], "total_min": 32, "search_text": "shish tawook lebanese grilled chicken skewers shish tawook lebanese grilled chicken skewers middle eastern lebanese main chicken marinate grill gluten-free no seafood high-flavor street food make-ahead grilled weeknight chicken breasts thighs yogurt lemon juice olive oil garlic cloves tomato paste sweet paprika kosher salt oregano dried thyme cinnamon allspice cayenne aleppo pepper black pepper pita toum lebanese pickles dill pickles shredded lettuce tomato chicken breast or thigh, yogurt, lemon, garlic, tomato paste"}, {"slug": "som-tam", "title": "Som Tam", "subtitle": "Green papaya salad, peanut-free", "course": "Side", "cuisine": ["Thai"], "protein": null, "diet": ["Vegan", "Gluten-free", "Dairy-free", "Peanut-free", "No seafood"], "total_min": 20, "search_text": "som tam green papaya salad, peanut-free som tam (clean green papaya salad, peanut-free)  thai side none raw / salad vegan gluten-free dairy-free peanut-free no seafood weeknight high-flavor green papaya garlic thai chilies red chili fish sauce lime juice palm sugar honey toasted sesame seeds cherry tomatoes green papaya, lime, fish sauce, chili, garlic"}, {"slug": "tom-kha-gai", "title": "Tom Kha Gai", "subtitle": "Coconut chicken soup", "course": "Main", "cuisine": ["Thai"], "protein": "Chicken", "diet": ["Gluten-free", "Dairy-free", "Peanut-free", "No seafood"], "total_min": 35, "search_text": "tom kha gai coconut chicken soup tom kha gai (clean coconut chicken soup)  thai main chicken simmer / soup gluten-free dairy-free peanut-free no seafood weeknight high-flavor chicken thighs chicken breast chicken stock coconut milk lemongrass galangal kaffir lime leaves thai chilies red chili fish sauce lime juice mushrooms cilantro chicken, coconut milk, galangal, lemongrass, lime, fish sauce"}, {"slug": "toum", "title": "Toum", "subtitle": "Lebanese whipped garlic sauce", "course": "Sauce", "cuisine": ["Middle Eastern", "Lebanese"], "protein": null, "diet": ["Vegan", "Gluten-free", "Dairy-free", "No seafood"], "total_min": 15, "search_text": "toum lebanese whipped garlic sauce lebanese toum (emulsified garlic sauce) classic levantine garlic sauce middle eastern lebanese sauce none emulsion sauce work vegan gluten-free dairy-free no seafood high-flavor emulsion make-ahead garlic kosher salt lemon juice neutral oil garlic, lemon, grapeseed or avocado oil"}, {"slug": "bolognese-sauce", "title": "Traditional Bolognese Sauce", "subtitle": "The two-hour version", "course": "Main", "cuisine": ["Italian"], "protein": "Beef", "diet": [], "total_min": 180, "search_text": "traditional bolognese sauce the two-hour version traditional bolognese sauce  italian main beef sauce work simmer / soup   olive oil pancetta carrot celery stalk yellow onion ground beef chuck red wine white wine passata tomato paste chicken stock milk kosher salt black pepper "}]</script>
   <footer>
     <span class="footer-copy-text">Cooked, tested, or about to be. No ads, no tracking, no life story.</span>
     <span class="footer-copy">© 2026 DENYEH</span>
   </footer>
-  <script src="recipes.js?v=1" defer></script>
+  <script src="cookbook.js?v=3" defer></script>
 </body>
 </html>
