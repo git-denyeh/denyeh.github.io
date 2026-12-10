@@ -178,7 +178,7 @@
     if (fridge) fridge.focus();
   });
 
-  fetch('recipes.json?v=6', { credentials: 'same-origin' }).then(function (r) {
+  fetch('recipes.json?v=7', { credentials: 'same-origin' }).then(function (r) {
     if (!r.ok) throw new Error('load');
     return r.json();
   }).then(function (list) {
