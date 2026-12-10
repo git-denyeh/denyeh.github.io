@@ -1,6 +1,7 @@
 /* DENYEH recipes index: filters + "What's in my fridge?" search.
    Vanilla JS, no libraries, no outside requests. The full table of contents
-   is static HTML and works without this file. */
+   is static HTML and works without this file. Each filter is a single-choice
+   dropdown; they combine with each other and with the fridge search. */
 (function () {
   'use strict';
   var finder = document.getElementById('finder');
@@ -11,16 +12,20 @@
   var countEl = document.getElementById('count');
   var noMatch = document.getElementById('noMatch');
   var resetBtn = document.getElementById('reset');
-  var jump = document.getElementById('chapterJump');
   var resultsSec = document.getElementById('fridgeResults');
   var resultsList = document.getElementById('fridgeList');
   var resultsNote = document.getElementById('fridgeNote');
-  var chips = Array.prototype.slice.call(finder.querySelectorAll('.chip[data-row]'));
+  var selects = Array.prototype.slice.call(finder.querySelectorAll('select[data-filter]'));
   var entries = Array.prototype.slice.call(toc.querySelectorAll('.toc-entry'));
   var chapters = Array.prototype.slice.call(toc.querySelectorAll('.chapter'));
   var total = entries.length;
   var data = {};
-  var state = { main: '', cuisine: '', nutrition: [] };
+  var state = { course: '', main: '', cuisine: '', nutrition: '' };
+  var courseOf = {};
+  entries.forEach(function (li) {
+    var ch = li.closest('.chapter');
+    if (ch) courseOf[li.getAttribute('data-slug')] = ch.id;
+  });
 
   // Same folding rule as the build script: lower-case, singular.
   function fold(w) {
@@ -33,12 +38,11 @@
     }).join(' ');
   }
 
-  function passes(r) {
+  function passes(r, slug) {
+    if (state.course && courseOf[slug] !== state.course) return false;
     if (state.main && r.main.indexOf(state.main) < 0) return false;
     if (state.cuisine && r.cuisine.indexOf(state.cuisine) < 0) return false;
-    for (var i = 0; i < state.nutrition.length; i++) {
-      if (r.nutrition.indexOf(state.nutrition[i]) < 0) return false;
-    }
+    if (state.nutrition && r.nutrition.indexOf(state.nutrition) < 0) return false;
     return true;
   }
 
@@ -80,10 +84,10 @@
     var visible = 0;
 
     if (!tokens.length) {
-      resultsSec.hidden = true; toc.hidden = false; if (jump) jump.hidden = false;
+      resultsSec.hidden = true; toc.hidden = false;
       entries.forEach(function (li) {
         var r = data[li.getAttribute('data-slug')];
-        var show = !r || passes(r);
+        var show = !r || passes(r, li.getAttribute('data-slug'));
         li.hidden = !show;
         if (show) visible++;
       });
@@ -96,14 +100,14 @@
       var scored = [];
       Object.keys(data).forEach(function (slug) {
         var r = data[slug];
-        if (!passes(r)) return;
+        if (!passes(r, slug)) return;
         var s = scoreRecipe(r, tokens);
         if (s.matched.length) scored.push({ slug: slug, r: r, s: s });
       });
       scored.sort(function (a, b) {
         return (b.s.matched.length - a.s.matched.length) || (a.s.left - b.s.left) || a.r.title.localeCompare(b.r.title);
       });
-      toc.hidden = true; if (jump) jump.hidden = true;
+      toc.hidden = true;
       resultsSec.hidden = false;
       resultsList.innerHTML = '';
       scored.forEach(function (x) {
@@ -128,36 +132,47 @@
       countEl.textContent = visible + ' ' + (visible === 1 ? 'recipe uses' : 'recipes use') + ' ' + tokens.map(function (t) { return t.raw; }).join(', ');
       noMatch.hidden = visible > 0;
     }
-    var active = tokens.length || state.main || state.cuisine || state.nutrition.length;
+    var active = tokens.length || state.course || state.main || state.cuisine || state.nutrition;
     resetBtn.hidden = !active;
   }
 
-  chips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      if (chip.disabled) return;
-      var row = chip.getAttribute('data-row'), val = chip.getAttribute('data-value');
-      var on = chip.getAttribute('aria-pressed') !== 'true';
-      if (row === 'nutrition') {
-        var i = state.nutrition.indexOf(val);
-        if (on && i < 0) state.nutrition.push(val);
-        if (!on && i >= 0) state.nutrition.splice(i, 1);
-        chip.setAttribute('aria-pressed', on ? 'true' : 'false');
-      } else {
-        chips.forEach(function (c) { if (c.getAttribute('data-row') === row) c.setAttribute('aria-pressed', 'false'); });
-        state[row] = on ? val : '';
-        chip.setAttribute('aria-pressed', on ? 'true' : 'false');
-      }
+  selects.forEach(function (sel) {
+    sel.addEventListener('change', function () {
+      state[sel.getAttribute('data-filter')] = sel.value;
       apply();
     });
   });
+
+  // Set one dropdown by key and value. Ignores unknown or disabled options.
+  function setFilter(key, val) {
+    var sel = finder.querySelector('select[data-filter="' + key + '"]');
+    if (!sel) return false;
+    for (var i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === val && !sel.options[i].disabled) {
+        sel.value = val;
+        state[key] = val;
+        return true;
+      }
+    }
+    return false;
+  }
+
+  // A link to a section (#mains) opens the page on that course.
+  function openHash() {
+    var id = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    if (!id || !setFilter('course', id)) return;
+    apply();
+    var target = document.getElementById(id);
+    if (target && target.scrollIntoView) target.scrollIntoView();
+  }
 
   var form = document.getElementById('fridgeForm');
   if (form) form.addEventListener('submit', function (e) { e.preventDefault(); if (fridge) fridge.blur(); });
   if (fridge) fridge.addEventListener('input', apply);
 
   resetBtn.addEventListener('click', function () {
-    state = { main: '', cuisine: '', nutrition: [] };
-    chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+    state = { course: '', main: '', cuisine: '', nutrition: '' };
+    selects.forEach(function (sel) { sel.value = ''; });
     if (fridge) fridge.value = '';
     apply();
     if (fridge) fridge.focus();
@@ -169,8 +184,10 @@
   }).then(function (list) {
     list.forEach(function (r) { data[r.slug] = r; });
     finder.hidden = false;
+    // A browser may restore dropdown choices on reload; start from what they show.
+    selects.forEach(function (sel) { state[sel.getAttribute('data-filter')] = sel.value; });
     apply();
-    // Preview hook: ?q=chicken,peppers&f=main:chicken fills the controls.
+    // Preview hook: ?q=chicken,peppers&f=main:chicken,course:mains fills the controls.
     var qs = (location.search || '').replace(/^\?/, '').split('&');
     qs.forEach(function (kv) {
       var p = kv.split('=');
@@ -179,12 +196,11 @@
       if (k === 'f') {
         v.split(',').forEach(function (pair) {
           var kvp = pair.split(':');
-          chips.forEach(function (c) {
-            if (c.getAttribute('data-row') === kvp[0] && c.getAttribute('data-value') === kvp[1] && !c.disabled) c.click();
-          });
+          setFilter(kvp[0], kvp.slice(1).join(':'));
         });
       }
     });
     apply();
+    openHash();
   }).catch(function () { /* the static table of contents stays as is */ });
 })();
