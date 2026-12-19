@@ -251,6 +251,14 @@
       opacity: 0.7;
       margin-bottom: 0.35rem;
     }
+    .footer-newsletter {
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-newsletter:hover, .footer-newsletter:focus-visible { color: var(--accent3); }
     .footer-copy {
       font-family: 'Barlow', sans-serif;
       font-size: 0.7rem; letter-spacing: 0.14em;
@@ -265,7 +273,7 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    @media (max-width: 800px) {
+    @media (max-width: 960px) {
       .nav-links { display: none; }
       .hamburger { display: flex; }
     }
@@ -295,6 +303,7 @@
       <li><a href="/reset-m1qndd58/">Daily Reset</a></li>
       <li><a href="/about/">About</a></li>
       <li><a href="/quiet-kit/">The Quiet Kit</a></li>
+      <li><a href="/newsletter/">Newsletter</a></li>
     </ul>
     <button type="button" class="hamburger" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span><span></span>
@@ -307,6 +316,7 @@
     <a href="/reset-m1qndd58/">Daily Reset</a>
     <a href="/about/">About</a>
     <a href="/quiet-kit/">The Quiet Kit</a>
+    <a href="/newsletter/">Newsletter</a>
   </div>
 
   <section class="hero">
@@ -347,6 +357,7 @@
   <footer>
     <span class="footer-quote">"There is a voice that doesn't use words. Listen."</span>
     <span class="footer-attribution">— Rumi</span>
+    <a class="footer-newsletter" href="/newsletter/">Newsletter</a>
     <span class="footer-copy">© 2026 <a href="/">DENYEH</a>. All rights reserved.</span>
   </footer>
 
