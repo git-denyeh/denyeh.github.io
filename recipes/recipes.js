@@ -258,6 +258,61 @@
     }
     var printBtn = document.getElementById('printBtn');
     if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+
+    // Copy link, with the phone share sheet as a fallback
+    var tools = root.querySelector('.tools');
+    if (tools && !document.getElementById('copyLinkBtn')) {
+      var copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'btn';
+      copyBtn.id = 'copyLinkBtn';
+      copyBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy link</span>';
+      var copyLabel = copyBtn.querySelector('.copy-label');
+      var statusEl = document.getElementById('toolStatus');
+      tools.insertBefore(copyBtn, statusEl || null);
+      function showCopied() {
+        copyLabel.textContent = 'Copied';
+        if (statusEl) statusEl.textContent = 'Copied';
+        setTimeout(function () {
+          copyLabel.textContent = 'Copy link';
+          if (statusEl && statusEl.textContent === 'Copied') statusEl.textContent = '';
+        }, 1800);
+      }
+      function execCopy(url) {
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+      function fallbackShare() {
+        var phone = window.matchMedia('(max-width: 720px)').matches || ('ontouchstart' in window);
+        if (phone && navigator.share) {
+          navigator.share({ title: document.title, url: location.href }).catch(function () { /* dismissed */ });
+        } else if (statusEl) {
+          statusEl.textContent = location.href;
+        }
+      }
+      copyBtn.addEventListener('click', function () {
+        var url = location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(showCopied).catch(function () {
+            if (execCopy(url)) showCopied();
+            else fallbackShare();
+          });
+        } else if (execCopy(url)) {
+          showCopied();
+        } else {
+          fallbackShare();
+        }
+      });
+    }
   }
 
   if (typeof window !== 'undefined' && typeof document !== 'undefined') {
